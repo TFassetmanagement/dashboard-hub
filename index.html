@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投研看板导航</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --card:#ffffff;
+    --border:#e4e7ec;
+    --text:#1f2329;
+    --text-2:#646a73;
+    --text-3:#8f959e;
+    --navy:#1a3a5c;
+    --navy-hover:#2c5480;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+    --shadow-hover:0 12px 28px rgba(16,24,40,.10),0 2px 8px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+    background:var(--bg);color:var(--text);font-size:14px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:56px 24px 72px}
+
+  /* Header */
+  .page-head{margin-bottom:34px}
+  .eyebrow{
+    font-size:11px;font-weight:700;letter-spacing:1.6px;color:var(--navy);
+    text-transform:uppercase;margin-bottom:12px;
+  }
+  .page-head h1{
+    font-size:30px;font-weight:700;letter-spacing:-.4px;color:var(--navy);
+    line-height:1.25;margin-bottom:10px;
+  }
+  .page-head .sub{font-size:15px;color:var(--text-2);max-width:620px}
+  .meta-row{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin-top:18px;padding-top:18px;border-top:1px solid var(--border);
+  }
+  .meta-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--card);border:1px solid var(--border);border-radius:999px;
+    padding:5px 12px;font-size:12px;color:var(--text-2);
+  }
+  .meta-chip .dot{width:6px;height:6px;border-radius:50%;background:#12b76a}
+
+  /* Grid */
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{
+    position:relative;display:flex;flex-direction:column;
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+    padding:22px 24px 20px;text-decoration:none;color:inherit;
+    box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+    min-height:186px;
+  }
+  .card:hover{
+    transform:translateY(-3px);box-shadow:var(--shadow-hover);
+    border-color:#c8d4e0;
+  }
+  .card:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .num{
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:13px;font-weight:600;color:var(--text-3);letter-spacing:.5px;
+  }
+  .badge{
+    font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;
+    line-height:1.5;white-space:nowrap;
+  }
+  .badge-gh{background:#eaf2fd;color:#1f6feb}
+  .badge-wb{background:#f2ecfd;color:#7448c4}
+  .badge-local{background:#e8f6ed;color:#0f9d58}
+  .card h2{
+    font-size:17px;font-weight:650;color:var(--navy);line-height:1.4;
+    margin-bottom:7px;padding-right:22px;
+  }
+  .card p{font-size:13px;color:var(--text-2);line-height:1.65;flex:1}
+  .card-foot{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-top:18px;padding-top:14px;border-top:1px solid #f0f1f3;
+  }
+  .domain{font-size:11px;color:var(--text-3);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .arrow{
+    font-size:17px;color:var(--text-3);line-height:1;
+    transition:transform .18s ease,color .18s ease;
+  }
+  .card:hover .arrow{transform:translate(2px,-2px);color:var(--navy-hover)}
+
+  /* Footer */
+  .foot{
+    margin-top:32px;padding-top:20px;border-top:1px solid var(--border);
+    font-size:12px;color:var(--text-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+
+  @media(max-width:720px){
+    .wrap{padding:36px 18px 56px}
+    .page-head h1{font-size:25px}
+    .grid{grid-template-columns:1fr;gap:12px}
+    .card{min-height:0;padding:20px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page-head">
+    <div class="eyebrow">Research Dashboards</div>
+    <h1>投研看板导航</h1>
+    <p class="sub">六个日常看板的统一入口。点击对应卡片，即可在新标签页打开看板。</p>
+    <div class="meta-row">
+      <span class="meta-chip"><span class="dot"></span>共6个看板</span>
+      <span class="meta-chip">更新于2026年12月16日</span>
+    </div>
+  </header>
+
+  <main class="grid">
+
+    <a class="card" href="https://tfassetmanagement.github.io/market-dashboard/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top"><span class="num">01</span><span class="badge badge-gh">GitHub Pages</span></div>
+      <h2>宏观事件看板</h2>
+      <p>每日08:30/21:30更新的宏观事件、油价异动与科技板块动态看板，非交易日同样刷新。</p>
+      <div class="card-foot"><span class="domain">market-dashboard</span><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="card" href="https://tfassetmanagement.github.io/a-share-52w-lows/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top"><span class="num">02</span><span class="badge badge-gh">GitHub Pages</span></div>
+      <h2>A股52周/3年新低股票看板</h2>
+      <p>跟踪处于52周及3年低位的A股个股，按日期更新，直接查看当期新低清单。</p>
+      <div class="card-foot"><span class="domain">a-share-52w-lows</span><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="card" href="https://tfassetmanagement.github.io/fear-greed-dashboard/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top"><span class="num">03</span><span class="badge badge-gh">GitHub Pages</span></div>
+      <h2>A股恐贪指数看板</h2>
+      <p>上证、创业板、国证行业三大指数的FGI量化情绪指标，含六项子指标与拐点信号回测。</p>
+      <div class="card-foot"><span class="domain">fear-greed-dashboard</span><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="card" href="https://tfassetmanagement.github.io/sw-industry-crowding/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top"><span class="num">04</span><span class="badge badge-gh">GitHub Pages</span></div>
+      <h2>行业拥挤度看板</h2>
+      <p>申万行业交易拥挤度与资金结构跟踪，用于判断板块情绪所处位置。</p>
+      <div class="card-foot"><span class="domain">sw-industry-crowding</span><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="card" href="https://tfassetmanagement.github.io/sentiment-dashboard/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top"><span class="num">05</span><span class="badge badge-gh">GitHub Pages</span></div>
+      <h2>大V/博主情绪观点看板</h2>
+      <p>抓取东财、雪球大V观点并量化打分，按30/90/180天窗口查看情绪变化。</p>
+      <div class="card-foot"><span class="domain">sentiment-dashboard</span><span class="arrow">↗</span></div>
+    </a>
+
+    <a class="card" href="https://tfassetmanagement.github.io/stockpool-dashboard/" target="_blank" rel="noopener noreferrer">
+      <div class="card-top"><span class="num">06</span><span class="badge badge-gh">GitHub Pages</span></div>
+      <h2>股票池业绩跟踪看板</h2>
+      <p>产品业绩与股票池数据的网页版跟踪看板，每周更新，替代原Excel维护方式。</p>
+      <div class="card-foot"><span class="domain">stockpool-dashboard</span><span class="arrow">↗</span></div>
+    </a>
+
+  </main>
+
+  <footer class="foot">
+    <span>所有看板均在新标签页打开，原页面保持可用。</span>
+    <span>如需增删看板或调整顺序，告诉我即可。</span>
+  </footer>
+
+</div>
+</body>
+</html>
